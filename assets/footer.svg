@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 110" width="1000" height="110" role="img" aria-label="Profile Footer">
+  <title>Jatin Shete [JAT9NN] — Footer</title>
+  <defs>
+    <clipPath id="footerClip">
+      <rect x="0" y="0" width="1000" height="110" rx="14"/>
+    </clipPath>
+    <linearGradient id="bgGrad_505" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03050b"/>
+      <stop offset="55%" stop-color="#070b17"/>
+      <stop offset="100%" stop-color="#0b1124"/>
+    </linearGradient>
+    <pattern id="dotGrid_505" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.85" fill="#a5b4fc" fill-opacity="0.11"/>
+    </pattern>
+    <filter id="blurBig_505" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="blurBokeh_505" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="softGlow_505" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.2" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    </defs>
+  <style>
+    @keyframes aurDriftA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(28px, 16px) scale(1.06); }
+    }
+    @keyframes aurDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-26px, -18px) scale(1.05); }
+    }
+    @keyframes bokehFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes twinklePulse {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.78; }
+    }
+    .aur1 { animation: aurDriftA 18s ease-in-out infinite; }
+    .aur2 { animation: aurDriftB 21s ease-in-out infinite; }
+    .aur3 { animation: aurDriftA 15s ease-in-out -4s infinite; }
+    .bokeh { animation: bokehFloat 12s ease-in-out infinite; }
+    .twinkle { animation: twinklePulse 4s ease-in-out infinite; }
+    </style>
+  <g clip-path="url(#footerClip)">
+    
+    <rect x="0" y="0" width="1000" height="110" fill="url(#bgGrad_505)"/>
+    
+    <g filter="url(#blurBig_505)">
+      <ellipse class="aur1" cx="180" cy="27" rx="260" ry="39" fill="#1e1b4b" fill-opacity="0.52"/>
+      <ellipse class="aur2" cx="780" cy="79" rx="240" ry="37" fill="#3730a3" fill-opacity="0.28"/>
+      <ellipse class="aur3" cx="520" cy="17" rx="200" ry="30" fill="#0f2942" fill-opacity="0.40"/>
+    </g>
+    
+    <rect x="0" y="0" width="1000" height="110" fill="url(#dotGrid_505)"/>
+    <g filter="url(#blurBokeh_505)"><circle class="bokeh" cx="193" cy="46" r="21" fill="#a5b4fc" fill-opacity="0.057" style="animation-duration:13.2s;animation-delay:-1.2s"/><circle class="bokeh" cx="854" cy="64" r="32" fill="#a5b4fc" fill-opacity="0.061" style="animation-duration:11.4s;animation-delay:-3.3s"/><circle class="bokeh" cx="665" cy="55" r="30" fill="#a5b4fc" fill-opacity="0.072" style="animation-duration:13.3s;animation-delay:-3.0s"/><circle class="bokeh" cx="901" cy="51" r="29" fill="#a5b4fc" fill-opacity="0.096" style="animation-duration:10.5s;animation-delay:-0.1s"/><circle class="bokeh" cx="327" cy="39" r="18" fill="#a5b4fc" fill-opacity="0.047" style="animation-duration:11.6s;animation-delay:-3.6s"/><circle class="bokeh" cx="847" cy="63" r="20" fill="#a5b4fc" fill-opacity="0.099" style="animation-duration:13.5s;animation-delay:-1.5s"/><circle class="bokeh" cx="855" cy="48" r="21" fill="#a5b4fc" fill-opacity="0.096" style="animation-duration:11.2s;animation-delay:-2.2s"/></g>
+    <g><circle class="twinkle" cx="409" cy="74" r="1.26" fill="#c4b5fd" style="animation-duration:3.9s;animation-delay:-0.0s"/><circle class="twinkle" cx="198" cy="60" r="1.28" fill="#c4b5fd" style="animation-duration:5.7s;animation-delay:-0.1s"/><circle class="twinkle" cx="914" cy="63" r="1.46" fill="#c4b5fd" style="animation-duration:4.7s;animation-delay:-0.3s"/><circle class="twinkle" cx="426" cy="90" r="1.36" fill="#c4b5fd" style="animation-duration:3.1s;animation-delay:-2.2s"/><circle class="twinkle" cx="108" cy="69" r="1.21" fill="#c4b5fd" style="animation-duration:5.7s;animation-delay:-4.7s"/><circle class="twinkle" cx="592" cy="88" r="1.03" fill="#c4b5fd" style="animation-duration:4.3s;animation-delay:-3.9s"/><circle class="twinkle" cx="145" cy="53" r="1.37" fill="#c4b5fd" style="animation-duration:2.8s;animation-delay:-4.5s"/><circle class="twinkle" cx="367" cy="55" r="1.63" fill="#c4b5fd" style="animation-duration:2.9s;animation-delay:-0.5s"/></g>
+    <rect x="0.75" y="0.75" width="998.5" height="108.5" rx="14" fill="none" stroke="#a5b4fc" stroke-opacity="0.18" stroke-width="1.2"/>
+    
+    <text x="500" y="46" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-style="italic" fill="#c4b5fd" filter="url(#softGlow_505)">&#8220;Security through understanding; power through creation.&#8221;</text>
+    <text x="500" y="76" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#64748b">Jatin Shete [JAT9NN]  •  @Jat9nnXD  •  Auto-synced 2026-12-10</text>
+  </g>
+</svg>

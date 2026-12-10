@@ -1,0 +1,50 @@
+{
+  "photo": "me.jpg",
+  "raw_screenshot": "photo.png",
+  "name": "Jatin Shete [JAT9NN]",
+  "id_name": "Jatin Shete",
+  "handle": "JAT9NN",
+  "username": "Jat9nnXD",
+  "role": "CSE Student • Software Dev & Cybersecurity",
+  "id_role": "B.Tech CSE Student",
+  "extra": "Symbiosis Institute of Technology, Nagpur",
+  "id_extra": "SIT Nagpur • CSE",
+  "tagline": "Security through understanding; power through creation.",
+  "phrases": [
+    "software development & clean systems",
+    "cybersecurity & network defense",
+    "3D web engineering & creative code"
+  ],
+  "theme": "dark",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jatinshete/",
+      "color": "0A66C2",
+      "logo": "linkedin"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/jat9nnxd",
+      "color": "181717",
+      "logo": "github"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/JatinSheteXD",
+      "color": "000000",
+      "logo": "x"
+    },
+    {
+      "label": "Portfolio",
+      "url": "https://www.jat9nn.me/",
+      "color": "4F46E5",
+      "logo": "googlechrome"
+    }
+  ],
+  "repo_descriptions": {
+    "AWSPrac": "AWS practical lab reports and exercises written in LaTeX.",
+    "Air-Cursor": "Initialized GitHub repository for the Air-Cursor project.",
+    "Portfolio": "Personal portfolio website built with HTML, CSS, and JavaScript (jat9nn.me)."
+  }
+}

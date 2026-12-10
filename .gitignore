@@ -1,0 +1,11 @@
+# Virtual environment & caches
+.venv/
+__pycache__/
+*.pyc
+
+# Keep personal source photos private on your machine (only dot-style SVGs are published)
+photo.png
+me.jpg
+
+# Local verification screenshots / temp files
+verify_out/

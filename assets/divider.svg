@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 28" width="1000" height="28" role="img" aria-label="Section divider">
+  <title>Divider</title>
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a5b4fc" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes glideDot {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateX(880px); opacity: 0; }
+    }
+    .gdot { animation: glideDot 5.5s ease-in-out infinite; }
+    </style>
+  <rect x="40" y="13" width="920" height="2" rx="1" fill="url(#divGrad)"/>
+  <circle class="gdot" cx="60" cy="14" r="3" fill="#c4b5fd"/>
+</svg>

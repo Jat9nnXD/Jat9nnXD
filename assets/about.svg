@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" role="img" aria-label="Developer ID Card and Top GitHub Repositories">
+  <title>Jatin Shete — ID Card &amp; Repositories</title>
+  <defs>
+    
+    <clipPath id="aboutClip">
+      <rect x="0" y="0" width="1000" height="540" rx="18"/>
+    </clipPath>
+    <linearGradient id="bgGrad_202" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03050b"/>
+      <stop offset="55%" stop-color="#070b17"/>
+      <stop offset="100%" stop-color="#0b1124"/>
+    </linearGradient>
+    <pattern id="dotGrid_202" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.85" fill="#a5b4fc" fill-opacity="0.11"/>
+    </pattern>
+    <filter id="blurBig_202" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+    <filter id="blurBokeh_202" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="softGlow_202" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.2" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <clipPath id="idPhotoClip">
+      <rect x="110" y="138" width="156" height="176" rx="14"/>
+    </clipPath>
+    <linearGradient id="lanyardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3730a3" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#a5b4fc" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="idCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111833" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070b18" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes aurDriftA {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(28px, 16px) scale(1.06); }
+    }
+    @keyframes aurDriftB {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(-26px, -18px) scale(1.05); }
+    }
+    @keyframes bokehFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes twinklePulse {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.78; }
+    }
+    .aur1 { animation: aurDriftA 18s ease-in-out infinite; }
+    .aur2 { animation: aurDriftB 21s ease-in-out infinite; }
+    .aur3 { animation: aurDriftA 15s ease-in-out -4s infinite; }
+    .bokeh { animation: bokehFloat 12s ease-in-out infinite; }
+    .twinkle { animation: twinklePulse 4s ease-in-out infinite; }
+    
+    @keyframes swingBadge {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    .lanyard-swing {
+      transform-origin: 188px 8px;
+      animation: swingBadge 5.5s ease-in-out infinite;
+    }
+    .rcard {
+      animation: cardRise 0.6s ease-out both;
+    }
+    </style>
+  <g clip-path="url(#aboutClip)">
+    
+    <rect x="0" y="0" width="1000" height="540" fill="url(#bgGrad_202)"/>
+    
+    <g filter="url(#blurBig_202)">
+      <ellipse class="aur1" cx="180" cy="135" rx="260" ry="194" fill="#1e1b4b" fill-opacity="0.52"/>
+      <ellipse class="aur2" cx="780" cy="388" rx="240" ry="183" fill="#3730a3" fill-opacity="0.28"/>
+      <ellipse class="aur3" cx="520" cy="86" rx="200" ry="151" fill="#0f2942" fill-opacity="0.40"/>
+    </g>
+    
+    <rect x="0" y="0" width="1000" height="540" fill="url(#dotGrid_202)"/>
+    <g filter="url(#blurBokeh_202)"><circle class="bokeh" cx="822" cy="227" r="32" fill="#a5b4fc" fill-opacity="0.068" style="animation-duration:14.2s;animation-delay:-0.8s"/><circle class="bokeh" cx="447" cy="58" r="25" fill="#a5b4fc" fill-opacity="0.067" style="animation-duration:11.7s;animation-delay:-3.6s"/><circle class="bokeh" cx="373" cy="133" r="19" fill="#a5b4fc" fill-opacity="0.07" style="animation-duration:12.7s;animation-delay:-3.4s"/><circle class="bokeh" cx="575" cy="128" r="24" fill="#a5b4fc" fill-opacity="0.06" style="animation-duration:9.8s;animation-delay:-1.9s"/><circle class="bokeh" cx="772" cy="454" r="13" fill="#a5b4fc" fill-opacity="0.071" style="animation-duration:13.5s;animation-delay:-1.8s"/><circle class="bokeh" cx="934" cy="471" r="27" fill="#a5b4fc" fill-opacity="0.056" style="animation-duration:9.3s;animation-delay:-3.6s"/><circle class="bokeh" cx="930" cy="350" r="15" fill="#a5b4fc" fill-opacity="0.042" style="animation-duration:10.6s;animation-delay:-0.7s"/></g>
+    <g><circle class="twinkle" cx="960" cy="123" r="1.01" fill="#c4b5fd" style="animation-duration:3.2s;animation-delay:-1.1s"/><circle class="twinkle" cx="833" cy="354" r="1.08" fill="#c4b5fd" style="animation-duration:5.8s;animation-delay:-1.5s"/><circle class="twinkle" cx="689" cy="199" r="1.07" fill="#c4b5fd" style="animation-duration:3.7s;animation-delay:-4.3s"/><circle class="twinkle" cx="808" cy="144" r="1.78" fill="#c4b5fd" style="animation-duration:5.1s;animation-delay:-3.1s"/><circle class="twinkle" cx="835" cy="216" r="1.25" fill="#c4b5fd" style="animation-duration:5.1s;animation-delay:-1.7s"/><circle class="twinkle" cx="443" cy="100" r="1.12" fill="#c4b5fd" style="animation-duration:5.4s;animation-delay:-4.4s"/><circle class="twinkle" cx="137" cy="518" r="1.08" fill="#c4b5fd" style="animation-duration:3.8s;animation-delay:-0.4s"/><circle class="twinkle" cx="705" cy="516" r="1.35" fill="#c4b5fd" style="animation-duration:4.5s;animation-delay:-1.6s"/><circle class="twinkle" cx="318" cy="490" r="1.56" fill="#c4b5fd" style="animation-duration:3.6s;animation-delay:-3.0s"/><circle class="twinkle" cx="535" cy="510" r="1.54" fill="#c4b5fd" style="animation-duration:5.8s;animation-delay:-3.3s"/><circle class="twinkle" cx="933" cy="85" r="1.4" fill="#c4b5fd" style="animation-duration:4.8s;animation-delay:-2.3s"/><circle class="twinkle" cx="474" cy="47" r="1.69" fill="#c4b5fd" style="animation-duration:3.3s;animation-delay:-3.6s"/><circle class="twinkle" cx="478" cy="258" r="1.57" fill="#c4b5fd" style="animation-duration:3.2s;animation-delay:-2.5s"/><circle class="twinkle" cx="216" cy="309" r="1.62" fill="#c4b5fd" style="animation-duration:4.7s;animation-delay:-4.4s"/><circle class="twinkle" cx="848" cy="353" r="1.68" fill="#c4b5fd" style="animation-duration:3.1s;animation-delay:-1.9s"/><circle class="twinkle" cx="399" cy="119" r="1.37" fill="#c4b5fd" style="animation-duration:4.8s;animation-delay:-0.4s"/><circle class="twinkle" cx="446" cy="259" r="1.77" fill="#c4b5fd" style="animation-duration:5.6s;animation-delay:-1.3s"/><circle class="twinkle" cx="461" cy="275" r="1.12" fill="#c4b5fd" style="animation-duration:4.8s;animation-delay:-4.2s"/><circle class="twinkle" cx="506" cy="501" r="1.44" fill="#c4b5fd" style="animation-duration:3.0s;animation-delay:-2.3s"/></g>
+    <rect x="0.75" y="0.75" width="998.5" height="538.5" rx="18" fill="none" stroke="#a5b4fc" stroke-opacity="0.18" stroke-width="1.2"/>
+    
+
+    <!-- Left: Swinging ID Card on Lanyard -->
+    <g class="lanyard-swing">
+      <!-- Lanyard ribbons -->
+      <path d="M168 -10 L182 64 L194 64 L208 -10" fill="none" stroke="url(#lanyardGrad)" stroke-width="11" stroke-linejoin="round"/>
+      <!-- Metal clasp -->
+      <rect x="176" y="54" width="24" height="22" rx="5" fill="#1e293b" stroke="#a5b4fc" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="188" cy="64" r="3.5" fill="#c4b5fd"/>
+
+      <!-- ID Card body -->
+      <rect x="58" y="74" width="260" height="422" rx="18" fill="url(#idCardGrad)" stroke="#a5b4fc" stroke-opacity="0.28" stroke-width="1.2"/>
+      <!-- Slot cutout -->
+      <rect x="168" y="86" width="40" height="7" rx="3.5" fill="#03050b" stroke="#a5b4fc" stroke-opacity="0.35" stroke-width="0.9"/>
+
+      <!-- Card Header -->
+      <text x="80" y="120" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" letter-spacing="1.6" fill="#c4b5fd">ID // JAT9NN</text>
+      <circle cx="288" cy="116" r="4" fill="#34d399"/>
+      <text x="278" y="120" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#6ee7b7">ACTIVE</text>
+
+      <!-- Headshot WebP -->
+      <g clip-path="url(#idPhotoClip)">
+        <image x="110" y="138" width="156" height="176" href="data:image/webp;base64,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" preserveAspectRatio="xMidYMid slice"/>
+      </g>
+      <rect x="110" y="138" width="156" height="176" rx="14" fill="none" stroke="#a5b4fc" stroke-opacity="0.38" stroke-width="1.2"/>
+
+      <!-- Identity info -->
+      <text x="188" y="344" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20.0" font-weight="700" fill="#f1f5f9" filter="url(#softGlow_202)">Jatin Shete</text>
+      <text x="188" y="366" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#c4b5fd">@Jat9nnXD</text>
+      <text x="188" y="390" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="500" fill="#94a3b8">B.Tech CSE Student</text>
+      <text x="188" y="410" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#64748b">SIT Nagpur • CSE</text>
+
+      <!-- Divider & Barcode -->
+      <line x1="80" y1="426" x2="296" y2="426" stroke="#a5b4fc" stroke-opacity="0.18" stroke-width="1"/>
+      <g fill="#94a3b8" fill-opacity="0.72">
+        <rect x="84.0" y="438.0" width="1.8" height="18.7" rx="0.6"/><rect x="88.0" y="438.0" width="1.8" height="18.7" rx="0.6"/><rect x="92.0" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="96.0" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="100.8" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="103.8" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="106.8" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="111.6" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="114.6" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="119.4" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="123.4" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="126.7" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="130.4" y="438.0" width="2.2" height="22.0" rx="0.6"/><rect x="135.6" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="141.0" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="144.0" y="438.0" width="1.8" height="18.7" rx="0.6"/><rect x="148.0" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="152.0" y="438.0" width="3.2" height="18.7" rx="0.6"/><rect x="156.7" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="160.4" y="438.0" width="2.2" height="22.0" rx="0.6"/><rect x="164.8" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="167.8" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="172.6" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="178.8" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="185.0" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="189.5" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="194.9" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="201.1" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="207.3" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="211.0" y="438.0" width="2.2" height="22.0" rx="0.6"/><rect x="214.7" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="219.2" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="222.9" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="227.6" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="230.6" y="438.0" width="2.2" height="22.0" rx="0.6"/><rect x="234.3" y="438.0" width="3.2" height="18.7" rx="0.6"/><rect x="239.7" y="438.0" width="1.8" height="22.0" rx="0.6"/><rect x="244.5" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="248.2" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="254.4" y="438.0" width="2.2" height="22.0" rx="0.6"/><rect x="259.6" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="265.8" y="438.0" width="1.5" height="18.7" rx="0.6"/><rect x="269.5" y="438.0" width="2.2" height="18.7" rx="0.6"/><rect x="273.2" y="438.0" width="2.2" height="22.0" rx="0.6"/><rect x="278.4" y="438.0" width="3.2" height="22.0" rx="0.6"/><rect x="283.8" y="438.0" width="1.5" height="22.0" rx="0.6"/><rect x="287.5" y="438.0" width="1.8" height="22.0" rx="0.6"/>
+      </g>
+      <text x="188" y="478" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" letter-spacing="2" fill="#64748b">VERIFIED // GITHUB</text>
+    </g>
+
+    <!-- Right: Top Public Non-Fork Repositories -->
+    <text x="362" y="52" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" letter-spacing="2.2" fill="#c4b5fd">PUBLIC REPOSITORIES</text>
+    <text x="956" y="52" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#64748b">Sorted by stars • 3 shown</text>
+    
+        <g class="rcard" style="animation-delay:0.25s">
+          <rect x="362" y="84" width="594" height="114" rx="14" fill="#0a0f20" fill-opacity="0.82" stroke="#a5b4fc" stroke-opacity="0.20" stroke-width="1"/>
+          <rect x="362" y="98" width="3" height="86" rx="1.5" fill="#7dd3fc" fill-opacity="0.85"/>
+          <!-- Repo icon -->
+          <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h8A1.5 1.5 0 0 1 15 2.5v11a.5.5 0 0 1-.8.4L12 12.25 9.8 13.9a.5.5 0 0 1-.6 0L7 12.25 4.8 13.9A.5.5 0 0 1 4 13.5v-11z" transform="translate(382, 99) scale(1.05)" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <text x="406" y="112" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="600" fill="#f1f5f9">AWSPrac</text>
+          <rect x="878" y="98" width="58" height="18" rx="9" fill="#a5b4fc" fill-opacity="0.12" stroke="#a5b4fc" stroke-opacity="0.30" stroke-width="0.8"/>
+          <text x="907" y="110.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#c4b5fd">PUBLIC</text>
+          <text x="384" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8">AWS practical lab reports and exercises written in LaTeX.</text>
+
+          <!-- Metadata row -->
+          <circle cx="389" cy="176" r="4.5" fill="#7dd3fc"/>
+          <text x="400" y="180" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">TeX</text>
+
+          <!-- Star icon + count -->
+          <path d="M6 0.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z" transform="translate(512, 170)" fill="#fbbf24" fill-opacity="0.9"/>
+          <text x="529" y="180" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">1</text>
+
+          <!-- Fork icon + count -->
+          <circle cx="576" cy="172" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="584" cy="172" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="580" cy="179" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M214 -6 v2 h8 v-2 M218 -4 v1" transform="translate(362, 180)" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="591" y="180" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">0</text>
+
+          <text x="934" y="180" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#64748b">Updated 2026-12-03</text>
+        </g>
+        
+        <g class="rcard" style="animation-delay:0.41s">
+          <rect x="362" y="216" width="594" height="114" rx="14" fill="#0a0f20" fill-opacity="0.82" stroke="#a5b4fc" stroke-opacity="0.20" stroke-width="1"/>
+          <rect x="362" y="230" width="3" height="86" rx="1.5" fill="#64748b" fill-opacity="0.85"/>
+          <!-- Repo icon -->
+          <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h8A1.5 1.5 0 0 1 15 2.5v11a.5.5 0 0 1-.8.4L12 12.25 9.8 13.9a.5.5 0 0 1-.6 0L7 12.25 4.8 13.9A.5.5 0 0 1 4 13.5v-11z" transform="translate(382, 231) scale(1.05)" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <text x="406" y="244" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="600" fill="#f1f5f9">Air-Cursor</text>
+          <rect x="878" y="230" width="58" height="18" rx="9" fill="#a5b4fc" fill-opacity="0.12" stroke="#a5b4fc" stroke-opacity="0.30" stroke-width="0.8"/>
+          <text x="907" y="242.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#c4b5fd">PUBLIC</text>
+          <text x="384" y="270" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8">Initialized GitHub repository for the Air-Cursor project.</text>
+
+          <!-- Metadata row -->
+          <circle cx="389" cy="308" r="4.5" fill="#64748b"/>
+          <text x="400" y="312" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">Initialized</text>
+
+          <!-- Star icon + count -->
+          <path d="M6 0.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z" transform="translate(512, 302)" fill="#fbbf24" fill-opacity="0.9"/>
+          <text x="529" y="312" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">0</text>
+
+          <!-- Fork icon + count -->
+          <circle cx="576" cy="304" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="584" cy="304" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="580" cy="311" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M214 -6 v2 h8 v-2 M218 -4 v1" transform="translate(362, 312)" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="591" y="312" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">0</text>
+
+          <text x="934" y="312" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#64748b">Updated 2026-12-07</text>
+        </g>
+        
+        <g class="rcard" style="animation-delay:0.57s">
+          <rect x="362" y="348" width="594" height="114" rx="14" fill="#0a0f20" fill-opacity="0.82" stroke="#a5b4fc" stroke-opacity="0.20" stroke-width="1"/>
+          <rect x="362" y="362" width="3" height="86" rx="1.5" fill="#f472b6" fill-opacity="0.85"/>
+          <!-- Repo icon -->
+          <path d="M4 2.5A1.5 1.5 0 0 1 5.5 1h8A1.5 1.5 0 0 1 15 2.5v11a.5.5 0 0 1-.8.4L12 12.25 9.8 13.9a.5.5 0 0 1-.6 0L7 12.25 4.8 13.9A.5.5 0 0 1 4 13.5v-11z" transform="translate(382, 363) scale(1.05)" fill="none" stroke="#c4b5fd" stroke-width="1.4"/>
+          <text x="406" y="376" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="600" fill="#f1f5f9">Portfolio</text>
+          <rect x="878" y="362" width="58" height="18" rx="9" fill="#a5b4fc" fill-opacity="0.12" stroke="#a5b4fc" stroke-opacity="0.30" stroke-width="0.8"/>
+          <text x="907" y="374.5" text-anchor="middle" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="9.5" fill="#c4b5fd">PUBLIC</text>
+          <text x="384" y="402" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#94a3b8">Personal portfolio website built with HTML, CSS, and JavaScript (jat9nn.me).</text>
+
+          <!-- Metadata row -->
+          <circle cx="389" cy="440" r="4.5" fill="#f472b6"/>
+          <text x="400" y="444" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">HTML</text>
+
+          <!-- Star icon + count -->
+          <path d="M6 0.8l1.6 3.3 3.6.5-2.6 2.5.6 3.6L6 9l-3.2 1.7.6-3.6L.8 4.6l3.6-.5z" transform="translate(512, 434)" fill="#fbbf24" fill-opacity="0.9"/>
+          <text x="529" y="444" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">0</text>
+
+          <!-- Fork icon + count -->
+          <circle cx="576" cy="436" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="584" cy="436" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <circle cx="580" cy="443" r="2" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <path d="M214 -6 v2 h8 v-2 M218 -4 v1" transform="translate(362, 444)" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="591" y="444" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">0</text>
+
+          <text x="934" y="444" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#64748b">Updated 2026-12-10</text>
+        </g>
+        
+  </g>
+</svg>
