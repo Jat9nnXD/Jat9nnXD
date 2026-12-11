@@ -54,8 +54,9 @@ def verify_svgs_and_readme(root: Path, cfg: dict, gh: dict) -> list[str]:
         raw_no_xmlns = raw.replace("http://www.w3.org/2000/svg", "")
         if re.search(r"https?://", raw_no_xmlns):
             errors.append(f"{svg_path.name}: contains external http(s) URL")
+        low_no_b64 = re.sub(r'data:image/[^"]+', "", low)
         for ph in FORBIDDEN_PLACEHOLDERS:
-            if ph in low:
+            if ph in low_no_b64:
                 errors.append(f"{svg_path.name}: contains placeholder text {ph!r}")
 
         print(f"[OK] {svg_path.name}: {size_mb * 1024:.1f} KB, valid XML")

@@ -123,7 +123,8 @@ def extract_foreground(im_rgb: Image.Image) -> tuple[Image.Image, np.ndarray]:
     right_strip = arr[: int(work_h * 0.65), -10:, :].reshape(-1, 3)
     samples = np.vstack([top_strip, left_strip, right_strip])
     bg_color = np.median(samples, axis=0)
-    bg_std = float(np.clip(np.std(samples, axis=0).mean(), 4.0, 20.0))
+    raw_bg_std = float(np.std(samples, axis=0).mean())
+    bg_std = float(np.clip(raw_bg_std, 4.0, 20.0))
 
     # Color distance to estimated background
     diff = np.linalg.norm(arr - bg_color[None, None, :], axis=2)
@@ -133,44 +134,58 @@ def extract_foreground(im_rgb: Image.Image) -> tuple[Image.Image, np.ndarray]:
     gy = np.abs(np.diff(arr, axis=0, prepend=arr[:1, :, :])).mean(axis=2)
     grad = np.hypot(gx, gy)
 
-    # Adaptive threshold: plain gray studio backdrop is usually within ~34-54 even near neck shadow
-    dist_thresh = max(40.0, min(64.0, bg_std * 4.4 + 26.0))
-    grad_stop = 34.0
+    sat = arr.max(axis=2) - arr.min(axis=2)
+    lum = arr.mean(axis=2)
+    is_grayscale = float(sat.mean()) < 3.0
+    uniform_bg = raw_bg_std < 2.5
+
+    if uniform_bg or is_grayscale:
+        seed_thresh = 16.0
+        dist_thresh = 18.0
+        grad_stop = 18.0
+    else:
+        # Adaptive threshold: plain gray studio backdrop is usually within ~34-54 even near neck shadow
+        dist_thresh = max(40.0, min(64.0, bg_std * 4.4 + 26.0))
+        seed_thresh = dist_thresh
+        grad_stop = 34.0
 
     # Flood-fill background starting from top, left, right
     bg_mask = np.zeros((work_h, work_w), dtype=bool)
     q: deque[tuple[int, int]] = deque()
 
     def try_seed(y: int, x: int) -> None:
-        if not bg_mask[y, x] and diff[y, x] < dist_thresh:
+        if not bg_mask[y, x] and diff[y, x] < seed_thresh:
             bg_mask[y, x] = True
             q.append((y, x))
 
     for x in range(work_w):
         try_seed(0, x)
-    for y in range(int(work_h * 0.90)):
+    for y in range(int(work_h * (0.95 if uniform_bg else 0.90))):
         try_seed(y, 0)
         try_seed(y, work_w - 1)
-
-    # Also catch shadowed neutral-gray pockets beside neck/ears connected weakly to outer wall
-    sat = arr.max(axis=2) - arr.min(axis=2)
-    lum = arr.mean(axis=2)
 
     while q:
         y, x = q.popleft()
         for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
             if 0 <= ny < work_h and 0 <= nx < work_w and not bg_mask[ny, nx]:
-                is_neutral_wall = (sat[ny, nx] < 15.0) and (145.0 <= lum[ny, nx] <= 232.0) and (diff[ny, nx] < dist_thresh * 1.25)
+                is_neutral_wall = (
+                    (not uniform_bg)
+                    and (not is_grayscale)
+                    and (sat[ny, nx] < 15.0)
+                    and (145.0 <= lum[ny, nx] <= 232.0)
+                    and (diff[ny, nx] < dist_thresh * 1.25)
+                )
                 if (diff[ny, nx] < dist_thresh and grad[ny, nx] < grad_stop) or is_neutral_wall:
                     bg_mask[ny, nx] = True
                     q.append((ny, nx))
 
     fg = ~bg_mask
-    # Clear any remaining detached neutral-gray wall pockets adjacent to skin/hair above chest
-    chest_y = int(work_h * 0.68)
-    neutral_pocket = fg & (sat < 13.0) & (lum > 150.0) & (lum < 228.0) & (diff < 52.0)
-    neutral_pocket[chest_y:, :] = False
-    fg = fg & (~neutral_pocket)
+    if not uniform_bg and not is_grayscale:
+        # Clear any remaining detached neutral-gray wall pockets adjacent to skin/hair above chest
+        chest_y = int(work_h * 0.68)
+        neutral_pocket = fg & (sat < 13.0) & (lum > 150.0) & (lum < 228.0) & (diff < 52.0)
+        neutral_pocket[chest_y:, :] = False
+        fg = fg & (~neutral_pocket)
 
     # Remove detached specks and fill interior holes (like white shirt collar)
     fg = _connected_components_largest(fg)
