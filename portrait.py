@@ -221,52 +221,72 @@ def build_portrait_assets(
 ) -> dict[str, Any]:
     """Generate RGBA hex-dot portrait WebP, ID headshot WebP, and 6,000-9,000 intro dots."""
     src = ensure_source_photo(photo_path, raw_screenshot_path)
-    im_rgb = Image.open(src).convert("RGB")
-    rgba, alpha = extract_foreground(im_rgb)
+    im_raw = Image.open(src)
+    has_alpha = im_raw.mode in ("RGBA", "LA") or ("transparency" in im_raw.info)
+    if has_alpha:
+        rgba = im_raw.convert("RGBA")
+        alpha = np.asarray(rgba.getchannel("A"), dtype=np.float32) / 255.0
+        has_alpha = float(alpha.min()) < 0.1
+    if not has_alpha:
+        im_rgb = im_raw.convert("RGB")
+        rgba, alpha = extract_foreground(im_rgb)
 
-    # Tight crop around subject with breathing room at top
+    # Tight crop around subject with breathing room
     ys, xs = np.where(alpha > 0.15)
     h_orig, w_orig = alpha.shape
+    is_sticker = has_alpha and float(alpha[-2:, :].max()) <= 0.5
     x_min, x_max = int(xs.min()), int(xs.max())
     y_min, y_max = int(ys.min()), int(ys.max())
     subj_w = x_max - x_min + 1
     subj_h = y_max - y_min + 1
 
-    pad_x = int(subj_w * 0.08)
-    pad_top = int(subj_h * 0.07)
+    pad_x = int(subj_w * (0.04 if is_sticker else 0.08))
+    pad_top = int(subj_h * (0.04 if is_sticker else 0.07))
+    pad_bot = int(subj_h * 0.04) if is_sticker else 2
     crop_box = (
         max(0, x_min - pad_x),
         max(0, y_min - pad_top),
         min(w_orig, x_max + pad_x),
-        min(h_orig, y_max + 2),
+        min(h_orig, y_max + pad_bot),
     )
     subj_rgba = rgba.crop(crop_box)
 
-    # Fit subject inside target_w x target_h anchored cleanly to bottom
+    # Fit subject inside target_w x target_h (centered for floating stickers, bottom-anchored for portraits)
     sw, sh = subj_rgba.size
-    fit_scale = min((target_w * 0.90) / sw, (target_h * 0.92) / sh)
+    max_frac = (0.84, 0.84) if is_sticker else (0.90, 0.92)
+    fit_scale = min((target_w * max_frac[0]) / sw, (target_h * max_frac[1]) / sh)
     new_w = max(1, int(round(sw * fit_scale)))
     new_h = max(1, int(round(sh * fit_scale)))
     subj_fit = subj_rgba.resize((new_w, new_h), Image.Resampling.LANCZOS)
 
     canvas_rgba = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 0))
     paste_x = (target_w - new_w) // 2
-    paste_y = target_h - new_h
+    paste_y = (target_h - new_h) // 2 if is_sticker else (target_h - new_h)
     canvas_rgba.paste(subj_fit, (paste_x, paste_y))
 
     arr_rgba = np.asarray(canvas_rgba, dtype=np.float32)
     rgb_arr = arr_rgba[:, :, :3]
     alpha_arr = arr_rgba[:, :, 3] / 255.0
 
-    # --- 1. Build face headshot crop for ID card ---
-    head_h = int(sh * 0.78)
-    head_w = int(head_h * 0.88)
-    cx = sw // 2
-    hx0 = max(0, cx - head_w // 2)
-    hx1 = min(sw, hx0 + head_w)
-    hy0 = 0
-    hy1 = min(sh, hy0 + head_h)
-    head_rgba = subj_rgba.crop((hx0, hy0, hx1, hy1)).resize((176, 200), Image.Resampling.LANCZOS)
+    # --- 1. Build face headshot / sticker crop for ID card ---
+    if is_sticker:
+        id_scale = min(148.0 / sw, 168.0 / sh)
+        id_w = max(1, int(round(sw * id_scale)))
+        id_h = max(1, int(round(sh * id_scale)))
+        sticker_id = subj_rgba.resize((id_w, id_h), Image.Resampling.LANCZOS)
+        head_rgba = Image.new("RGBA", (176, 200), (0, 0, 0, 0))
+        head_rgba.paste(sticker_id, ((176 - id_w) // 2, (200 - id_h) // 2))
+    else:
+        head_h = int(sh * 0.78)
+        head_w = int(head_h * 0.88)
+        subj_a = np.asarray(subj_rgba.getchannel("A"), dtype=np.float32) / 255.0
+        _, head_xs = np.where(subj_a[: max(1, int(sh * 0.35)), :] > 0.25)
+        cx = int(head_xs.mean()) if len(head_xs) > 0 else (sw // 2)
+        hx0 = max(0, min(sw - head_w, cx - head_w // 2))
+        hx1 = min(sw, hx0 + head_w)
+        hy0 = 0
+        hy1 = min(sh, hy0 + head_h)
+        head_rgba = subj_rgba.crop((hx0, hy0, hx1, hy1)).resize((176, 200), Image.Resampling.LANCZOS)
 
     # Composite onto soft dark theme backdrop with gentle radial glow
     id_bg = Image.new("RGBA", (176, 200), (0, 0, 0, 255))
@@ -341,13 +361,16 @@ def build_portrait_assets(
                     lift = (0.22 - lum) * 95.0
                     col = np.clip(col + np.array([lift * 0.72, lift * 0.78, lift * 1.15]), 0, 255)
 
-                # Gentle theme tint blend (16% in mid/shadows, lighter on skin highlights)
-                tint_weight = 0.12 if lum > 0.50 else 0.22
+                # Gentle theme tint blend (16% in mid/shadows, lighter on skin highlights; minimal for RGBA artwork)
+                if has_alpha:
+                    tint_weight = 0.05
+                else:
+                    tint_weight = 0.12 if lum > 0.50 else 0.22
                 col = col * (1.0 - tint_weight) + theme_tint * tint_weight
 
-                # Subtle bottom fade on torso bottom edge for dreamy floating finish
+                # Subtle bottom fade on torso bottom edge for portraits (keep full edge for floating stickers)
                 bottom_fade = 1.0
-                if y > target_h * 0.86:
+                if not is_sticker and y > target_h * 0.86:
                     bottom_fade = max(0.0, 1.0 - (y - target_h * 0.86) / (target_h * 0.14))
                 eff_a = a * bottom_fade
                 if eff_a > 0.18:
